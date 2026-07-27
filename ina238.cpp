@@ -136,7 +136,7 @@ void INA238::setRegisterPointer(uint8_t registerAddress)
 {
     HAL_I2C_Master_Transmit(
             _I2CHandler, (_deviceAddress << 0b1),
-            &registerAddress, 1, HAL_MAX_DELAY);
+            &registerAddress, 1, 100);
 }
 
 void INA238::write(uint8_t registerAddress, uint16_t payload)
@@ -147,17 +147,17 @@ void INA238::write(uint8_t registerAddress, uint16_t payload)
 
     HAL_I2C_Master_Transmit(
             _I2CHandler, (_deviceAddress << 0b1),
-            _payloadBuffer, 3, HAL_MAX_DELAY);
+            _payloadBuffer, 3, 100);
 }
 
 uint16_t INA238::read(uint8_t registerAddress)
 {
     HAL_I2C_Master_Transmit(
             _I2CHandler, (_deviceAddress << 0b1),
-            &registerAddress, 1, HAL_MAX_DELAY);
+            &registerAddress, 1, 100);
     HAL_I2C_Master_Receive(
             _I2CHandler, (_deviceAddress << 0b1),
-            _payloadBuffer, 2, HAL_MAX_DELAY);
+            _payloadBuffer, 2, 100);
     return (((uint16_t)_payloadBuffer[0] << 8) | _payloadBuffer[1]);
 }
 
@@ -165,10 +165,10 @@ uint32_t INA238::readWord(uint8_t registerAddress)
 {
     HAL_I2C_Master_Transmit(
             _I2CHandler, (_deviceAddress << 0b1),
-            &registerAddress, 1, HAL_MAX_DELAY);
+            &registerAddress, 1, 100);
     HAL_I2C_Master_Receive(
             _I2CHandler, (_deviceAddress << 0b1),
-            _payloadBuffer, 3, HAL_MAX_DELAY);
+            _payloadBuffer, 3, 100);
     return (((uint32_t)_payloadBuffer[0] << 16) |
             ((uint32_t)_payloadBuffer[1] << 8) |
             ((uint32_t)_payloadBuffer[2] << 0));
